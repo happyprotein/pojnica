@@ -1,0 +1,8 @@
+// Pri svakoj izmjeni sajta povecaj broj verzije.
+const V='pojnica-v1';
+const F=["./", "manifest.webmanifest", "fonts/fonts.css", "icons/icon-192.png", "icons/icon-512.png", "vendor/pdf.min.js", "vendor/pdf.worker.min.js", "fonts/alegreya-sans-latin-400-normal.woff2", "fonts/alegreya-sans-latin-ext-400-normal.woff2", "fonts/alegreya-sans-cyrillic-400-normal.woff2", "fonts/alegreya-sans-latin-500-normal.woff2", "fonts/alegreya-sans-latin-ext-500-normal.woff2", "fonts/alegreya-sans-cyrillic-500-normal.woff2", "fonts/alegreya-sans-latin-700-normal.woff2", "fonts/alegreya-sans-latin-ext-700-normal.woff2", "fonts/alegreya-sans-cyrillic-700-normal.woff2", "fonts/old-standard-tt-latin-400-normal.woff2", "fonts/old-standard-tt-latin-ext-400-normal.woff2", "fonts/old-standard-tt-cyrillic-400-normal.woff2", "fonts/old-standard-tt-latin-700-normal.woff2", "fonts/old-standard-tt-latin-ext-700-normal.woff2", "fonts/old-standard-tt-cyrillic-700-normal.woff2"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pojnica-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+ if(r.mode==='navigate'){e.respondWith(fetch(r).then(x=>{if(x.ok){const y=x.clone();e.waitUntil(caches.open(V).then(c=>c.put('./',y)))}return x}).catch(()=>caches.open(V).then(c=>c.match('./'))));return}
+ e.respondWith(caches.open(V).then(c=>c.match(r)).then(x=>x||fetch(r)))});
