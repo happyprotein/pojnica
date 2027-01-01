@@ -11,7 +11,7 @@ Neume, ison i vizantijsko pojanje u pregledniku. Instalira se na telefon i radi 
 
 ## Izmjene
 
-Kad mijenjaš datoteke, u `sw.js` povećaj verziju (`pojnica-v1` u `pojnica-v3`), da je telefoni preuzmu.
+Kad mijenjaš datoteke, u `sw.js` povećaj verziju (`pojnica-v1` u `pojnica-v4`), da je telefoni preuzmu.
 
 ## Čitanje neuma sa slike
 
