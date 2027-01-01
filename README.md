@@ -11,11 +11,15 @@ Neume, ison i vizantijsko pojanje u pregledniku. Instalira se na telefon i radi 
 
 ## Izmjene
 
-Kad mijenjaš datoteke, u `sw.js` povećaj verziju (`pojnica-v1` u `pojnica-v2`), da je telefoni preuzmu.
+Kad mijenjaš datoteke, u `sw.js` povećaj verziju (`pojnica-v1` u `pojnica-v3`), da je telefoni preuzmu.
 
 ## Čitanje neuma sa slike
 
 Posjetilac upisuje vlastiti Claude API ključ u aplikaciji. **Ključ nikad ne upisuj u datoteke repozitorija**, jer su javne.
+
+## Note
+
+Архијерејска литургија, Добој, 27. 12. 2026. Приредио Митар Мирковић. Objavljeno uz njegovo odobrenje.
 
 ## Licence
 
